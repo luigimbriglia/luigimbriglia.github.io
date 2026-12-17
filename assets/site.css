@@ -425,14 +425,74 @@ a {
   color: var(--muted);
 }
 
-.paper-panel-code {
-  overflow-x: auto;
+.citation-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.citation-tools span {
+  margin-left: auto;
+  text-align: right;
+}
+
+.copy-citation {
+  padding: 9px;
+  border-radius: 12px;
+}
+
+.paper-panel-code pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .paper-panel code {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   font-size: 0.92rem;
   color: #21362f;
+}
+
+.media-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.media-list li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: baseline;
+}
+
+.media-list li + li,
+.paper-panel .media-social {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.media-list time,
+.media-editions,
+.media-social {
+  font-size: 0.9rem;
+}
+
+.media-list li > div > a {
+  font-weight: 600;
+}
+
+.media-editions {
+  margin-top: 4px;
+}
+
+.media-social strong {
+  display: inline-block;
+  width: 6.75rem;
 }
 
 .site-footer {
@@ -526,5 +586,13 @@ a {
 
   .paper-actions {
     gap: 10px;
+  }
+
+  .media-list li {
+    grid-template-columns: 1fr;
+  }
+
+  .media-social strong {
+    display: block;
   }
 }
