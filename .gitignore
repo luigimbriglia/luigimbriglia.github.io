@@ -2,6 +2,7 @@
 
 # Local-only folders
 CV/
+/images/_favicons/
 
 # Jekyll / GitHub Pages build artifacts
 _site/

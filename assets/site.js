@@ -41,3 +41,27 @@ document.addEventListener("DOMContentLoaded", function () {
     panel.prepend(tools);
   });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  const links = Array.from(document.querySelectorAll(".section-nav a"));
+  const sections = links.map(link => document.querySelector(link.hash));
+
+  function markSection() {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const current = atBottom
+      ? sections[sections.length - 1]
+      : sections.filter(section => section.getBoundingClientRect().top <= 135).pop() || sections[0];
+
+    links.forEach(link => {
+      if (link.hash === "#" + current.id) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", markSection, { passive: true });
+  window.addEventListener("resize", markSection);
+  markSection();
+});
